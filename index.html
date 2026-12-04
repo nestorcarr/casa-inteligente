@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Casa Inteligente - Pantalla Domótica</title>
+  <style>
+    :root {
+      --bg-deep: #050b17;
+      --bg-card: #0b162c;
+      --bg-card-2: #0f1e3a;
+      --border-glow: rgba(56, 189, 248, 0.28);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --neon-cyan: #22d3ee;
+      --neon-blue: #38bdf8;
+      --neon-green: #22c55e;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --hero-dim: 0.35;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, select, textarea {
+      user-select: text;
+      font-family: inherit;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(14, 116, 144, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(6, 95, 70, 0.14), transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       1. HERO BANNER SUPERIOR (CASA INTELIGENTE)
+       ========================================================================= */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      min-height: 235px;
+      background-size: cover;
+      background-position: center 45%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 20px 22px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5, 11, 23, 0.92) 0%, rgba(5, 11, 23, 0.58) 48%, rgba(5, 11, 23, var(--hero-dim)) 100%),
+        linear-gradient(180deg, rgba(5, 11, 23, 0.65) 0%, rgba(5, 11, 23, 0.15) 45%, rgba(5, 11, 23, 0.98) 100%);
+      z-index: 1;
+    }
+
+    .hero-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .status-clock {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+
+    .top-right-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sys-indicators {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f8fafc;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .gear-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gear-btn:hover {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--neon-cyan);
+      transform: rotate(45deg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      width: 100%;
+      margin: 14px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .neon-house-logo {
+      width: 68px;
+      height: 62px;
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.85)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.55));
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .brand-title .accent-in {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+    }
+
+    .brand-tagline {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: #e2e8f0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .system-ok-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(8, 17, 34, 0.62);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      border-radius: 16px;
+    }
+
+    .check-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .status-texts strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .status-texts span {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       CONTENEDOR DE VISTAS
+       ========================================================================= */
+    .main-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       2. FILA 1: TARJETAS FOTOGRÁFICAS DE AMBIENTES (LIVING, COCINA, ETC.)
+       ========================================================================= */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .rooms-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .rooms-grid {
+        gap: 10px;
+      }
+    }
+
+    .room-photo-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0a1428;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .room-photo-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .room-photo-top {
+      position: relative;
+      height: 145px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+    }
+
+    .room-photo-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 13, 26, 0.05) 35%, rgba(8, 17, 34, 0.96) 100%);
+    }
+
+    .room-header-overlay {
+      position: absolute;
+      bottom: 8px;
+      left: 14px;
+      right: 12px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .room-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .room-chevron {
+      color: #38bdf8;
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: transform 0.2s;
+    }
+
+    .room-photo-card:hover .room-chevron {
+      transform: translateX(3px);
+    }
+
+    .room-controls-body {
+      padding: 8px 14px 14px;
+      background: linear-gradient(180deg, rgba(8, 17, 34, 0.98) 0%, #091326 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .quick-control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 30px;
+    }
+
+    .qc-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Interruptor Toggle estilo iOS/Smart Life */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 25px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background-color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      height: 19px;
+      width: 19px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .ios-switch input:checked + .ios-slider {
+      background-color: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.55);
+    }
+
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(21px);
+    }
+
+    .temp-inline-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 3px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* =========================================================================
+       3. FILA 2: TARJETAS DE SISTEMAS CENTRALES (DEGRADADOS AZUL Y ESMERALDA)
+       ========================================================================= */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .systems-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .systems-grid {
+        gap: 10px;
+      }
+    }
+
+    .sys-card {
+      border-radius: 20px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 152px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .sys-card.clickable {
+      cursor: pointer;
+    }
+
+    .sys-card.clickable:active {
+      transform: scale(0.97);
+    }
+
+    /* Degradado Azul Profundo (Climatización & Cámaras) */
+    .sys-card-blue {
+      background: linear-gradient(145deg, #10428a 0%, #09224d 55%, #071736 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.25);
+    }
+
+    /* Degradado Verde Esmeralda (Seguridad & Energía) */
+    .sys-card-green {
+      background: linear-gradient(145deg, #0d6847 0%, #073b2b 55%, #05261d 100%);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Tarjeta 1: Climatización */
+    .climate-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .climate-info span {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .climate-temp-big {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .climate-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .temp-step-btn {
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .temp-step-btn:hover {
+      background: rgba(56, 189, 248, 0.38);
+    }
+
+    .temp-step-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Tarjeta 2: Seguridad */
+    .sys-center-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .sys-title-mid {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .security-status-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #4ade80;
+      text-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+    }
+
+    .security-status-text.disarmed {
+      color: #fbbf24;
+      text-shadow: none;
+    }
+
+    /* Tarjeta 3: Cámaras */
+    .cameras-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Tarjeta 4: Energía */
+    .energy-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .energy-top h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .energy-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .energy-value span {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .energy-value strong {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .energy-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 36px;
+    }
+
+    .energy-bar {
+      width: 6px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.4);
+    }
+
+    /* =========================================================================
+       4. FILA 3: SECCIÓN DE ESCENAS RÁPIDAS
+       ========================================================================= */
+    .scenes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .scenes-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .add-scene-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .plus-circle-cyan {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #38bdf8;
+      color: #050b17;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    }
+
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .scenes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .scene-pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #102a56 0%, #091836 100%);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .scene-pill-btn:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+    }
+
+    .scene-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .scene-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .scene-pill-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .scene-play-tri {
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    /* =========================================================================
+       5. BARRA DE NAVEGACIÓN INFERIOR (BOTTOM TAB BAR)
+       ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(6, 13, 28, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(56, 189, 248, 0.24);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 68px;
+      padding: 4px 8px;
+    }
+
+    .nav-tab {
+      position: relative;
+      flex: 1;
+      max-width: 150px;
+      height: 100%;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-tab.active {
+      color: #38bdf8;
+    }
+
+    .nav-tab.active::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      width: 44px;
+      height: 3px;
+      border-radius: 3px;
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+    }
+
+    /* =========================================================================
+       VISTAS SECUNDARIAS (AMBIENTES, PROGRAMACIONES, DISPOSITIVOS, MÁS)
+       ========================================================================= */
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-header-bar h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-action:active {
+      transform: scale(0.96);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #04101f;
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.35);
+    }
+
+    .btn-dark {
+      background: #10203d;
+      border-color: rgba(56, 189, 248, 0.3);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: rgba(225, 29, 72, 0.2);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .devices-manage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .dev-manage-card {
+      background: #0b162c;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dev-manage-card.on {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: linear-gradient(145deg, #0d233a, #0a192f);
+    }
+
+    .dev-manage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge-room {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .panel-card {
+      background: #0b162c;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    /* =========================================================================
+       MODALES Y FORMULARIOS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 7, 16, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0b162c;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      overflow-x: auto;
+    }
+
+    .m-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #94a3b8;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .m-tab.active {
+      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .m-pane {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .m-pane.active {
+      display: flex;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #060d1c;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: #22d3ee;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bg-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .bg-thumb {
+      height: 76px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px;
+    }
+
+    .bg-thumb.selected {
+      border-color: #22d3ee;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+    }
+
+    .bg-thumb span {
+      position: relative;
+      z-index: 1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-shadow: 0 1px 4px #000;
+    }
+
+    .bg-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(15px);
+      background: #0f2347;
+      border: 1px solid #38bdf8;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. HERO BANNER SUPERIOR (CASA INTELIGENTE)
+       ======================================================================= -->
+  <header class="hero-banner" id="hero-banner">
+    <div class="hero-overlay"></div>
+
+    <!-- Barra superior de estado -->
+    <div class="hero-top-bar">
+      <div class="status-clock" id="top-clock">19:42</div>
+
+      <div class="top-right-icons">
+        <div class="sys-indicators" title="Conexión Cloud Smart Life Activa">
+          <!-- Wi-Fi -->
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          <!-- Señal -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="16" width="3" height="5" rx="1"/><rect x="7" y="12" width="3" height="9" rx="1"/><rect x="12" y="8" width="3" height="13" rx="1"/><rect x="17" y="4" width="3" height="17" rx="1"/></svg>
+          <span id="battery-pct">87%</span>
+          <!-- Batería -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="4" y="9" width="12" height="6" fill="currentColor"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+        </div>
+
+        <!-- Botón Configuración (Ruedita ⚙️) -->
+        <button type="button" class="gear-btn" onclick="openSettingsModal()" title="Configuración" aria-label="Configuración">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenido central del Hero -->
+    <div class="hero-content">
+      <div class="brand-block">
+        <div class="brand-row">
+          <!-- Logo Neón Casa con ondas Wi-Fi -->
+          <svg class="neon-house-logo" viewBox="0 0 80 72" fill="none">
+            <path d="M10 34L40 10L70 34" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M54 14V21" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M18 30V58C18 60.2 19.8 62 22 62H58C60.2 62 62 60.2 62 58V30" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M29 41C35.5 35.5 44.5 35.5 51 41" stroke="#22d3ee" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M34 47.5C37.8 44.2 42.2 44.2 46 47.5" stroke="#22d3ee" stroke-width="3.8" stroke-linecap="round"/>
+            <circle cx="40" cy="54" r="3" fill="#22d3ee"/>
+          </svg>
+
+          <h1 class="brand-title" id="hero-title">
+            Casa<br><span class="accent-in">In</span>teligente
+          </h1>
+        </div>
+        <div class="brand-tagline" id="hero-subtitle">Tu hogar, siempre bajo control</div>
+      </div>
+
+      <!-- Indicador Todo en orden -->
+      <div class="system-ok-badge">
+        <div class="check-circle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="status-texts">
+          <strong>Todo en orden</strong>
+          <span id="last-update-text">Última actualización: 19:42 - 04/12/2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       CONTENIDO PRINCIPAL POR PESTAÑAS
+       ======================================================================= -->
+  <div class="main-wrapper">
+
+    <!-- VISTA 1: INICIO (PANEL PRINCIPAL COMPLETO) -->
+    <section class="view-section active" id="view-inicio">
+      <!-- Fila 1: Tarjetas de Ambientes con Fotografía -->
+      <div class="rooms-grid" id="rooms-cards-container"></div>
+
+      <!-- Fila 2: Tarjetas de Sistemas Centrales -->
+      <div class="systems-grid">
+        <!-- 1. Climatización -->
+        <div class="sys-card sys-card-blue">
+          <div class="climate-top">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(56,189,248,0.7));">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+              <circle cx="11.5" cy="17.5" r="2" fill="#38bdf8"/>
+            </svg>
+            <div class="climate-info">
+              <span>Climatización</span>
+              <div class="climate-temp-big" id="main-temp-display">21°C</div>
+            </div>
+          </div>
+          <div class="climate-btns">
+            <button type="button" class="temp-step-btn" onclick="changeTemp(-1)" aria-label="Bajar temperatura">−</button>
+            <button type="button" class="temp-step-btn" onclick="changeTemp(1)" aria-label="Subir temperatura">+</button>
+          </div>
+        </div>
+
+        <!-- 2. Seguridad -->
+        <div class="sys-card sys-card-green clickable" onclick="toggleSecurity()">
+          <div class="sys-center-stack">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="#22c55e" stroke="#86efac" stroke-width="1.5" style="filter: drop-shadow(0 0 10px rgba(34,197,94,0.75));">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10" fill="none" stroke="#05261d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="sys-title-mid">Seguridad</div>
+            <div class="security-status-text" id="security-status-label">Activada</div>
+          </div>
+        </div>
+
+        <!-- 3. Cámaras -->
+        <div class="sys-card sys-card-blue clickable" onclick="openCamerasModal()">
+          <div class="sys-center-stack">
+            <!-- Icono Cámara Domo -->
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+              <ellipse cx="32" cy="16" rx="22" ry="7" fill="#e2e8f0"/>
+              <path d="M12 18C12 34 20 46 32 46C44 46 52 34 52 18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="32" cy="30" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="32" cy="30" r="4" fill="#38bdf8"/>
+              <circle cx="30" cy="28" r="1.5" fill="#ffffff"/>
+            </svg>
+            <div class="sys-title-mid">Cámaras</div>
+            <div class="cameras-sub">2 activas <span>›</span></div>
+          </div>
+        </div>
+
+        <!-- 4. Energía -->
+        <div class="sys-card sys-card-green">
+          <div class="energy-top">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#4ade80" stroke="#bbf7d0" stroke-width="1.5" style="filter: drop-shadow(0 0 8px rgba(74,222,128,0.65));">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" fill="none" stroke="#05261d" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h3>Energía</h3>
+          </div>
+          <div class="energy-bottom">
+            <div class="energy-value">
+              <span>Consumo hoy</span>
+              <strong id="energy-kwh">2.8 kWh</strong>
+            </div>
+            <div class="energy-bars">
+              <div class="energy-bar" style="height: 12px;"></div>
+              <div class="energy-bar" style="height: 18px;"></div>
+              <div class="energy-bar" style="height: 24px;"></div>
+              <div class="energy-bar" style="height: 30px;"></div>
+              <div class="energy-bar" style="height: 36px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila 3: Escenas Rápidas -->
+      <div class="scenes-header">
+        <div class="scenes-title">
+          <span style="color: #facc15; font-size: 1.35rem; text-shadow: 0 0 10px rgba(250,204,21,0.6);">★</span>
+          <span>Escenas</span>
+        </div>
+        <button type="button" class="add-scene-btn" onclick="openSceneModal()">
+          <span>Agregar escena</span>
+          <span class="plus-circle-cyan">+</span>
+        </button>
+      </div>
+
+      <div class="scenes-grid" id="scenes-container"></div>
+    </section>
+
+    <!-- VISTA 2: AMBIENTES DETALLADOS -->
+    <section class="view-section" id="view-ambientes">
+      <div class="section-header-bar">
+        <h2>Ambientes del Hogar</h2>
+        <button type="button" class="btn-action btn-cyan" onclick="openDeviceModal()">+ Agregar dispositivo a un ambiente</button>
+      </div>
+      <div id="ambientes-detail-list"></div>
+    </section>
+
+    <!-- VISTA 3: PROGRAMACIONES AUTOMÁTICAS -->
+    <section class="view-section" id="view-programaciones">
+      <div class="section-header-bar">
+        <h2>Programaciones Horarias</h2>
+        <button type="button" class="btn-action btn-cyan" onclick="openScheduleModal()">+ Nueva programación</button>
+      </div>
+      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 14px;">
+        Automatiza el encendido y apagado de tus equipos Smart Life sin dejar una PC encendida ni pagar suscripciones.
+      </p>
+      <div id="schedules-list"></div>
+    </section>
+
+    <!-- VISTA 4: TODOS LOS DISPOSITIVOS SMART LIFE -->
+    <section class="view-section" id="view-dispositivos">
+      <div class="section-header-bar">
+        <h2>Dispositivos Smart Life / Tuya</h2>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-action btn-danger" onclick="turnOffAllDevices()">Apagar todos</button>
+          <button type="button" class="btn-action btn-cyan" onclick="openDeviceModal()">+ Agregar dispositivo</button>
+        </div>
+      </div>
+      <div class="devices-manage-grid" id="all-devices-grid"></div>
+    </section>
+
+    <!-- VISTA 5: MÁS / SINCRONIZACIÓN MÓVIL Y AYUDA -->
+    <section class="view-section" id="view-mas">
+      <div class="section-header-bar">
+        <h2>Control Móvil y Sistema</h2>
+        <button type="button" class="btn-action btn-cyan" onclick="openSettingsModal()">⚙️ Abrir Configuración</button>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="font-size: 1.05rem; margin-bottom: 8px; color: #38bdf8;">📱 Manejar desde el celular estés donde estés</h3>
+        <p style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 12px;">
+          Este panel está diseñado como una aplicación web progresiva 100% autónoma. Puedes subir este archivo HTML de forma gratuita a <strong>GitHub Pages</strong>, <strong>Netlify</strong> o <strong>Vercel</strong> para abrirlo desde tu celular con datos móviles o Wi-Fi sin dejar ninguna computadora encendida en tu hogar.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn-action btn-dark" onclick="exportBackup()">⬇ Exportar respaldo para celular (.json)</button>
+          <label class="btn-action btn-dark" style="cursor: pointer;">
+            <span>⬆ Importar respaldo (.json)</span>
+            <input type="file" accept=".json" style="display: none;" onchange="importBackup(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="font-size: 1.05rem; margin-bottom: 8px; color: #4ade80;">🔌 Vincular dispositivos de distintas marcas (Smart Life)</h3>
+        <p style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.55;">
+          Todos los enchufes, teclas Wi-Fi, focos, tiras LED y electrodomésticos vinculados en tu app <strong>Smart Life</strong> o <strong>Tuya Smart</strong> se controlan mediante su <em>ID Virtual</em> usando la cuenta gratuita de desarrollador en <strong>iot.tuya.com</strong>. Configúralo en la ruedita ⚙️ → pestaña <em>Smart Life / Tuya</em>.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- =======================================================================
+       5. BARRA DE NAVEGACIÓN INFERIOR (5 PESTAÑAS)
+       ======================================================================= -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-tab active" data-view="inicio" onclick="switchView('inicio')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
+      <span>Inicio</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-view="ambientes" onclick="switchView('ambientes')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Ambientes</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-view="programaciones" onclick="switchView('programaciones')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="16" cy="16" r="3"/></svg>
+      <span>Programaciones</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-view="dispositivos" onclick="switchView('dispositivos')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      <span>Dispositivos</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-view="mas" onclick="switchView('mas')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+      <span>Más</span>
+    </button>
+  </nav>
+
+  <!-- =======================================================================
+       MODAL 1: CONFIGURACIÓN (RUEDITA ⚙️) - FONDOS, SMART LIFE Y GENERAL
+       ======================================================================= -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚙️ Configuración de Casa Inteligente</h3>
+        <button type="button" class="close-x" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="m-tab active" data-pane="pane-wallpapers" onclick="switchModalTab('pane-wallpapers')">Fondos e Imágenes</button>
+        <button type="button" class="m-tab" data-pane="pane-tuya" onclick="switchModalTab('pane-tuya')">Smart Life / Tuya</button>
+        <button type="button" class="m-tab" data-pane="pane-general" onclick="switchModalTab('pane-general')">General</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- PESTAÑA FONDOS -->
+        <div class="m-pane active" id="pane-wallpapers">
+          <div class="form-field">
+            <label>Imagen Principal del Encabezado (Casa Inteligente)</label>
+            <div class="bg-gallery" id="hero-gallery"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Subir foto desde celular / PC</label>
+              <label class="btn-action btn-dark" style="justify-content: center; cursor: pointer;">
+                <span>📁 Elegir imagen</span>
+                <input type="file" accept="image/*" style="display: none;" onchange="uploadHeroWallpaper(event)" />
+              </label>
+            </div>
+            <div class="form-field">
+              <label>O pegar enlace (URL) de imagen</label>
+              <div style="display: flex; gap: 6px;">
+                <input type="url" id="hero-url-input" class="field-input" placeholder="https://..." />
+                <button type="button" class="btn-action btn-cyan" onclick="applyHeroUrl()">Usar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Personalizar foto de un Ambiente</label>
+            <div class="grid-2">
+              <select id="room-photo-select" class="field-input">
+                <option value="Living">Living</option>
+                <option value="Cocina">Cocina</option>
+                <option value="Dormitorio">Dormitorio</option>
+                <option value="Baño">Baño</option>
+              </select>
+              <label class="btn-action btn-dark" style="justify-content: center; cursor: pointer;">
+                <span>📷 Cambiar foto del ambiente</span>
+                <input type="file" accept="image/*" style="display: none;" onchange="uploadRoomPhoto(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA SMART LIFE / TUYA -->
+        <div class="m-pane" id="pane-tuya">
+          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); padding: 12px; border-radius: 14px;">
+            <div>
+              <strong style="font-size: 0.9rem;">Modo Simulación Local</strong>
+              <p style="font-size: 0.76rem; color: #cbd5e1;">Funciona de inmediato sin configurar API.</p>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="tuya-demo-chk" checked onchange="toggleTuyaDemo()" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Client ID / Access ID (Tuya IoT)</label>
+              <input type="text" id="cfg-tuya-id" class="field-input" placeholder="Ej. 8x9a7s6d5f4g3h2j" />
+            </div>
+            <div class="form-field">
+              <label>Access Secret</label>
+              <input type="password" id="cfg-tuya-secret" class="field-input" placeholder="••••••••••••" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Región Data Center</label>
+              <select id="cfg-tuya-region" class="field-input">
+                <option value="us">América (Western America)</option>
+                <option value="eu">Europa (Central Europe)</option>
+                <option value="cn">China</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>URL Puente Gratuito (Cloudflare Worker)</label>
+              <input type="url" id="cfg-worker-url" class="field-input" placeholder="https://mi-hogar.workers.dev" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-action btn-cyan" style="align-self: flex-end;" onclick="saveTuyaConfig()">Guardar credenciales Smart Life</button>
+        </div>
+
+        <!-- PESTAÑA GENERAL -->
+        <div class="m-pane" id="pane-general">
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Título de la Pantalla</label>
+              <input type="text" id="cfg-brand-title" class="field-input" value="Casa Inteligente" />
+            </div>
+            <div class="form-field">
+              <label>Lema / Subtítulo</label>
+              <input type="text" id="cfg-brand-sub" class="field-input" value="Tu hogar, siempre bajo control" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Formato de Reloj</label>
+            <select id="cfg-clock-fmt" class="field-input">
+              <option value="24">24 Horas (19:42)</option>
+              <option value="12">12 Horas (07:42 PM)</option>
+            </select>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+            <button type="button" class="btn-action btn-danger" onclick="resetAllData()">Restaurar valores de fábrica</button>
+            <button type="button" class="btn-action btn-cyan" onclick="saveGeneralConfig()">Aplicar cambios</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-action btn-cyan" onclick="closeSettingsModal()">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: AGREGAR / EDITAR DISPOSITIVO SMART LIFE
+       ======================================================================= -->
+  <div class="modal-backdrop" id="device-modal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-head">
+        <h3 id="dev-modal-title">Agregar Dispositivo Smart Life</h3>
+        <button type="button" class="close-x" onclick="closeDeviceModal()">✕</button>
+      </div>
+      <form onsubmit="saveDeviceForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="edit-dev-id" />
+          <div class="form-field">
+            <label>Nombre del electrodoméstico o luz *</label>
+            <input type="text" id="dev-name-in" class="field-input" required placeholder="Ej. Luz Techo, Cafetera, Enchufe TV..." />
+          </div>
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Ambiente *</label>
+              <select id="dev-room-in" class="field-input">
+                <option value="Living">Living</option>
+                <option value="Cocina">Cocina</option>
+                <option value="Dormitorio">Dormitorio</option>
+                <option value="Baño">Baño</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Categoría *</label>
+              <select id="dev-cat-in" class="field-input">
+                <option value="light">💡 Luces</option>
+                <option value="plug">🔌 Enchufes / Electrodomésticos</option>
+                <option value="fan">🌀 Extractor / Ventilador</option>
+                <option value="ac">❄️ Climatización</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Device ID Virtual de Smart Life (opcional)</label>
+            <input type="text" id="dev-tuyaid-in" class="field-input" placeholder="Ej. bf89a72c4d9e102348xyzw" />
+          </div>
+        </div>
+        <div class="modal-foot" style="justify-content: space-between;">
+          <button type="button" id="btn-del-device" class="btn-action btn-danger" style="display: none;" onclick="deleteCurrentDevice()">Eliminar</button>
+          <div style="display: flex; gap: 8px; margin-left: auto;">
+            <button type="button" class="btn-action btn-dark" onclick="closeDeviceModal()">Cancelar</button>
+            <button type="submit" class="btn-action btn-cyan">Guardar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: AGREGAR ESCENA RÁPIDA
+       ======================================================================= -->
+  <div class="modal-backdrop" id="scene-modal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3>⭐ Nueva Escena Rápida</h3>
+        <button type="button" class="close-x" onclick="closeSceneModal()">✕</button>
+      </div>
+      <form onsubmit="saveSceneForm(event)">
+        <div class="modal-body">
+          <div class="form-field">
+            <label>Nombre de la escena *</label>
+            <input type="text" id="scene-name-in" class="field-input" required placeholder="Ej. Modo Cine, Mañana..." />
+          </div>
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Icono</label>
+              <select id="scene-icon-in" class="field-input">
+                <option value="moon">🌙 Luna (Noche)</option>
+                <option value="lock">🏠 Casa Segura</option>
+                <option value="sun">☀️ Sol (Día)</option>
+                <option value="sofa">🛋️ Sofá (Relax)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Acción automática</label>
+              <select id="scene-action-in" class="field-input">
+                <option value="lights_on">Encender luces principales</option>
+                <option value="all_off">Apagar luces y enchufes</option>
+                <option value="relax">Modo Relax (22°C + luz suave)</option>
+                <option value="away">Armar seguridad y apagar todo</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-action btn-dark" onclick="closeSceneModal()">Cancelar</button>
+          <button type="submit" class="btn-action btn-cyan">Crear Escena</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 4: CÁMARAS DE SEGURIDAD EN VIVO
+       ======================================================================= -->
+  <div class="modal-backdrop" id="cameras-modal">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-head">
+        <h3>📹 Cámaras Inteligentes (2 Activas)</h3>
+        <button type="button" class="close-x" onclick="closeCamerasModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div style="border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.4); position: relative;">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80" alt="Cámara Entrada" style="width: 100%; height: 165px; object-fit: cover; display: block;" />
+            <div style="position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.7); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; color: #4ade80; font-weight: 700;">● EN VIVO • Frente</div>
+          </div>
+          <div style="border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.4); position: relative;">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Cámara Jardín" style="width: 100%; height: 165px; object-fit: cover; display: block;" />
+            <div style="position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.7); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; color: #4ade80; font-weight: 700;">● EN VIVO • Jardín</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-action btn-cyan" onclick="closeCamerasModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 5: NUEVA PROGRAMACIÓN HORARIA
+       ======================================================================= -->
+  <div class="modal-backdrop" id="schedule-modal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3>⏰ Nueva Programación Horaria</h3>
+        <button type="button" class="close-x" onclick="closeScheduleModal()">✕</button>
+      </div>
+      <form onsubmit="saveScheduleForm(event)">
+        <div class="modal-body">
+          <div class="form-field">
+            <label>Dispositivo *</label>
+            <select id="sched-dev-in" class="field-input"></select>
+          </div>
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Hora *</label>
+              <input type="time" id="sched-time-in" class="field-input" value="20:00" required />
+            </div>
+            <div class="form-field">
+              <label>Acción *</label>
+              <select id="sched-action-in" class="field-input">
+                <option value="on">Encender</option>
+                <option value="off">Apagar</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-action btn-dark" onclick="closeScheduleModal()">Cancelar</button>
+          <button type="submit" class="btn-action btn-cyan">Guardar Horario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN -->
+  <div id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // DATOS E INICIALIZACIÓN DE ESTADO
+    // =========================================================================
+    const STORAGE_KEY = 'casa_inteligente_v4';
+
+    const HERO_WALLPAPERS = [
+      {
+        id: 'modern-night',
+        name: 'Residencia Nocturna',
+        url: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85'
+      },
+      {
+        id: 'villa-glass',
+        name: 'Villa Cristal',
+        url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85'
+      },
+      {
+        id: 'alpine-sunset',
+        name: 'Alpes Atardecer',
+        url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85'
+      },
+      {
+        id: 'aurora-sky',
+        name: 'Aurora Boreal',
+        url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1600&q=85'
+      },
+      {
+        id: 'pool-house',
+        name: 'Casa Piscina',
+        url: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85'
+      },
+      {
+        id: 'city-lights',
+        name: 'Horizonte Azul',
+        url: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1600&q=85'
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      temperature: 21,
+      securityArmed: true,
+      settings: {
+        brandTitle: 'Casa Inteligente',
+        brandSubtitle: 'Tu hogar, siempre bajo control',
+        clockFormat: '24',
+        heroWallpaper: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85',
+        demoMode: true,
+        tuyaId: '',
+        tuyaSecret: '',
+        tuyaRegion: 'us',
+        workerUrl: ''
+      },
+      rooms: [
+        {
+          id: 'Living',
+          name: 'Living',
+          icon: 'sofa',
+          photo: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'Cocina',
+          name: 'Cocina',
+          icon: 'coffee',
+          photo: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'Dormitorio',
+          name: 'Dormitorio',
+          icon: 'bed',
+          photo: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'Baño',
+          name: 'Baño',
+          icon: 'shower',
+          photo: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      devices: [
+        { id: 'dev-1', name: 'Luces', room: 'Living', category: 'light', isOn: true, tuyaId: 'bf8101a' },
+        { id: 'dev-2', name: 'Enchufes', room: 'Living', category: 'plug', isOn: false, tuyaId: 'bf8101b' },
+        { id: 'dev-3', name: 'Luces', room: 'Cocina', category: 'light', isOn: true, tuyaId: 'bf8102a' },
+        { id: 'dev-4', name: 'Electrodomésticos', room: 'Cocina', category: 'plug', isOn: true, tuyaId: 'bf8102b' },
+        { id: 'dev-5', name: 'Luces', room: 'Dormitorio', category: 'light', isOn: true, tuyaId: 'bf8103a' },
+        { id: 'dev-6', name: 'Luces', room: 'Baño', category: 'light', isOn: false, tuyaId: 'bf8104a' },
+        { id: 'dev-7', name: 'Extractor', room: 'Baño', category: 'fan', isOn: true, tuyaId: 'bf8104b' }
+      ],
+      scenes: [
+        { id: 'sc-1', name: 'Buenas Noches', icon: 'moon', action: 'all_off' },
+        { id: 'sc-2', name: 'Salir de Casa', icon: 'lock', action: 'away' },
+        { id: 'sc-3', name: 'Llegada', icon: 'sun', action: 'lights_on' },
+        { id: 'sc-4', name: 'Relax', icon: 'sofa', action: 'relax' }
+      ],
+      schedules: [
+        { id: 'sch-1', deviceId: 'dev-1', time: '19:30', action: 'on', enabled: true },
+        { id: 'sch-2', deviceId: 'dev-4', time: '23:30', action: 'off', enabled: true }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Almacenamiento lleno, prueba una imagen más liviana');
+      }
+    }
+
+    // =========================================================================
+    // ICONOS SVG PERSONALIZADOS (ESTILO NEÓN / ILUSTRADO)
+    // =========================================================================
+    function getRoomSvg(iconName) {
+      const icons = {
+        sofa: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3a2 2 0 0 1 2 2v4h-2v2h-2v-2H6v2H4v-2H2v-4a2 2 0 0 1 2-2zm2-3v3h12V8a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/></svg>',
+        coffee: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8h14zm1 4a1 1 0 0 0 0-2h-1v2h1zM7 3h2v3H7V3zm4 0h2v3h-2V3zm4 0h2v3h-2V3z"/></svg>',
+        bed: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7v11h2v-2h14v2h2v-6a4 4 0 0 0-4-4h-6v4H5V7H3zm4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+        shower: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16"/><path d="M4 5h6a4 4 0 0 1 4 4v1H6V9a4 4 0 0 1 4-4"/><line x1="7" y1="13" x2="7" y2="15"/><line x1="10" y1="13" x2="10" y2="15"/><line x1="13" y1="13" x2="13" y2="15"/><line x1="8" y1="17" x2="8" y2="19"/><line x1="12" y1="17" x2="12" y2="19"/></svg>'
+      };
+      return icons[iconName] || icons.sofa;
+    }
+
+    function getCategoryMiniIcon(cat) {
+      if (cat === 'light') {
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="#facc15" stroke="#fef08a" stroke-width="1.5"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
+      }
+      if (cat === 'fan') {
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 10V4a2 2 0 0 1 4 0c0 2-2 4-4 6zm2 2h6a2 2 0 0 1 0 4c-2 0-4-2-6-4zm-2 2v6a2 2 0 0 1-4 0c0-2 2-4 4-6zm-2-2H4a2 2 0 0 1 0-4c2 0 4 2 6 4z"/></svg>';
+      }
+      if (cat === 'ac') {
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/></svg>';
+      }
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="#e2e8f0"><rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="10" r="1.5" fill="#0f172a"/><circle cx="12" cy="15" r="1.5" fill="#0f172a"/></svg>';
+    }
+
+    function getSceneSvg(icon) {
+      if (icon === 'moon') {
+        return '<svg width="26" height="26" viewBox="0 0 24 24" fill="#facc15"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><circle cx="17" cy="5" r="1.2" fill="#fef08a"/><circle cx="20" cy="8" r="0.9" fill="#fef08a"/></svg>';
+      }
+      if (icon === 'lock') {
+        return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 10L12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z" fill="#e2e8f0"/><rect x="13" y="12" width="7" height="7" rx="1.5" fill="#22c55e"/><path d="M14.5 12v-1.5a2 2 0 0 1 4 0V12" stroke="#22c55e" stroke-width="1.8"/></svg>';
+      }
+      if (icon === 'sun') {
+        return '<svg width="26" height="26" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      }
+      return '<svg width="26" height="26" viewBox="0 0 24 24" fill="#38bdf8"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3a2 2 0 0 1 2 2v4h-2v2h-2v-2H6v2H4v-2H2v-4a2 2 0 0 1 2-2z"/></svg>';
+    }
+
+    // =========================================================================
+    // RELOJ EN VIVO Y ACTUALIZACIÓN DE HERO
+    // =========================================================================
+    function updateClockAndHero() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const mo = String(now.getMonth() + 1).padStart(2, '0');
+      const y = now.getFullYear();
+
+      let timeStr = `${String(h).padStart(2, '0')}:${m}`;
+      if (state.settings.clockFormat === '12') {
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const h12 = h % 12 || 12;
+        timeStr = `${h12}:${m} ${ampm}`;
+      }
+
+      document.getElementById('top-clock').textContent = timeStr;
+      document.getElementById('last-update-text').textContent = `Última actualización: ${timeStr} - ${d}/${mo}/${y}`;
+    }
+
+    function applyHeroVisuals() {
+      const banner = document.getElementById('hero-banner');
+      banner.style.backgroundImage = `url('${state.settings.heroWallpaper}')`;
+
+      const titleEl = document.getElementById('hero-title');
+      if (state.settings.brandTitle === 'Casa Inteligente') {
+        titleEl.innerHTML = 'Casa<br><span class="accent-in">In</span>teligente';
+      } else {
+        titleEl.textContent = state.settings.brandTitle;
+      }
+      document.getElementById('hero-subtitle').textContent = state.settings.brandSubtitle;
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE FILA 1: TARJETAS FOTOGRÁFICAS DE AMBIENTES
+    // =========================================================================
+    function renderRoomCards() {
+      const container = document.getElementById('rooms-cards-container');
+      container.innerHTML = '';
+
+      state.rooms.forEach(room => {
+        const roomDevices = state.devices.filter(d => d.room === room.id);
+        const card = document.createElement('div');
+        card.className = 'room-photo-card';
+
+        // Construir filas de controles rápidos (máximo 2 principales en la tarjeta de Inicio)
+        let controlsHtml = '';
+        const primaryDevs = roomDevices.slice(0, 2);
+
+        primaryDevs.forEach(dev => {
+          controlsHtml += `
+            <div class="quick-control-row">
+              <div class="qc-label">
+                ${getCategoryMiniIcon(dev.category)}
+                <span>${escapeHtml(dev.name)}</span>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" ${dev.isOn ? 'checked' : ''} onchange="toggleDevice('${dev.id}')" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+          `;
+        });
+
+        // En Dormitorio mostramos también el control rápido de Climatización 21°C > como en la imagen
+        if (room.id === 'Dormitorio' && primaryDevs.length >= 1) {
+          const firstDev = primaryDevs[0];
+          controlsHtml = `
+            <div class="quick-control-row">
+              <div class="qc-label">
+                ${getCategoryMiniIcon(firstDev.category)}
+                <span>${escapeHtml(firstDev.name)}</span>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" ${firstDev.isOn ? 'checked' : ''} onchange="toggleDevice('${firstDev.id}')" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+            <div class="quick-control-row">
+              <div class="qc-label">
+                ${getCategoryMiniIcon('ac')}
+                <span>Climatización</span>
+              </div>
+              <button type="button" class="temp-inline-btn" onclick="changeTemp(1)">
+                <span>${state.temperature}°C</span> <span>›</span>
+              </button>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="room-photo-top" style="background-image: url('${room.photo}');" onclick="openRoomFilter('${room.id}')">
+            <div class="room-header-overlay">
+              <div class="room-title-group">
+                ${getRoomSvg(room.icon)}
+                <span>${escapeHtml(room.name)}</span>
+              </div>
+              <span class="room-chevron">›</span>
+            </div>
+          </div>
+          <div class="room-controls-body">
+            ${controlsHtml || '<div style="font-size:0.8rem; color:#94a3b8;">Sin equipos vinculados</div>'}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE SISTEMAS CENTRALES Y ESCENAS
+    // =========================================================================
+    function renderCentralSystems() {
+      document.getElementById('main-temp-display').textContent = `${state.temperature}°C`;
+
+      const secLabel = document.getElementById('security-status-label');
+      if (state.securityArmed) {
+        secLabel.textContent = 'Activada';
+        secLabel.classList.remove('disarmed');
+      } else {
+        secLabel.textContent = 'Desactivada';
+        secLabel.classList.add('disarmed');
+      }
+
+      // Cálculo dinámico ligero del consumo energético según equipos encendidos
+      const onCount = state.devices.filter(d => d.isOn).length;
+      const kwh = (1.6 + onCount * 0.3).toFixed(1);
+      document.getElementById('energy-kwh').textContent = `${kwh} kWh`;
+    }
+
+    function renderScenes() {
+      const container = document.getElementById('scenes-container');
+      container.innerHTML = '';
+
+      state.scenes.forEach(sc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'scene-pill-btn';
+        btn.onclick = () => executeScene(sc);
+        btn.innerHTML = `
+          <div class="scene-pill-left">
+            ${getSceneSvg(sc.icon)}
+            <span class="scene-pill-name">${escapeHtml(sc.name)}</span>
+          </div>
+          <span class="scene-play-tri">▶</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // ACCIONES DE CONTROL DOMÓTICO
+    // =========================================================================
+    function toggleDevice(id) {
+      const dev = state.devices.find(d => d.id === id);
+      if (!dev) return;
+      dev.isOn = !dev.isOn;
+      saveState();
+      refreshAllViews();
+      sendTuyaCommand(dev);
+      showToast(`${dev.room} • ${dev.name}: ${dev.isOn ? 'Encendido' : 'Apagado'}`);
+    }
+
+    function changeTemp(delta) {
+      state.temperature = Math.min(30, Math.max(16, state.temperature + delta));
+      saveState();
+      renderRoomCards();
+      renderCentralSystems();
+      showToast(`Climatización ajustada a ${state.temperature}°C`);
+    }
+
+    function toggleSecurity() {
+      state.securityArmed = !state.securityArmed;
+      saveState();
+      renderCentralSystems();
+      showToast(state.securityArmed ? '🛡️ Seguridad Activada' : '🔓 Seguridad Desactivada');
+    }
+
+    function executeScene(scene) {
+      if (scene.action === 'all_off') {
+        state.devices.forEach(d => d.isOn = false);
+        state.securityArmed = true;
+      } else if (scene.action === 'away') {
+        state.devices.forEach(d => d.isOn = false);
+        state.securityArmed = true;
+      } else if (scene.action === 'lights_on') {
+        state.devices.forEach(d => {
+          if (d.category === 'light') d.isOn = true;
+        });
+        state.securityArmed = false;
+      } else if (scene.action === 'relax') {
+        state.temperature = 22;
+        state.devices.forEach(d => {
+          d.isOn = (d.room === 'Living' && d.category === 'light');
+        });
+      }
+      saveState();
+      refreshAllViews();
+      showToast(`✨ Escena "${scene.name}" ejecutada`);
+    }
+
+    function turnOffAllDevices() {
+      state.devices.forEach(d => d.isOn = false);
+      saveState();
+      refreshAllViews();
+      showToast('Todos los electrodomésticos fueron apagados');
+    }
+
+    async function sendTuyaCommand(device) {
+      if (state.settings.demoMode || !state.settings.workerUrl || !device.tuyaId) return;
+      try {
+        await fetch(state.settings.workerUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            deviceId: device.tuyaId,
+            command: device.isOn ? 'turn_on' : 'turn_off',
+            region: state.settings.tuyaRegion
+          })
+        });
+      } catch (e) {
+        console.warn('Puente Tuya sin respuesta:', e);
+      }
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN INFERIOR Y VISTAS SECUNDARIAS
+    // =========================================================================
+    function switchView(viewName) {
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.view === viewName);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${viewName}`);
+      });
+
+      if (viewName === 'ambientes') renderAmbientesDetail();
+      if (viewName === 'dispositivos') renderAllDevicesGrid();
+      if (viewName === 'programaciones') renderSchedulesList();
+    }
+
+    function openRoomFilter(roomId) {
+      switchView('ambientes');
+      showToast(`Mostrando equipos de ${roomId}`);
+    }
+
+    function renderAmbientesDetail() {
+      const container = document.getElementById('ambientes-detail-list');
+      container.innerHTML = '';
+
+      state.rooms.forEach(room => {
+        const devs = state.devices.filter(d => d.room === room.id);
+        const card = document.createElement('div');
+        card.className = 'panel-card';
+
+        let listHtml = devs.map(d => `
+          <div class="quick-control-row" style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <div class="qc-label">
+              ${getCategoryMiniIcon(d.category)}
+              <span>${escapeHtml(d.name)}</span>
+              <span style="font-size:0.72rem; color:#64748b;">(${d.tuyaId || 'Local'})</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button type="button" class="btn-action btn-dark" style="padding:4px 10px; font-size:0.75rem;" onclick="openDeviceModal('${d.id}')">Editar</button>
+              <label class="ios-switch">
+                <input type="checkbox" ${d.isOn ? 'checked' : ''} onchange="toggleDevice('${d.id}')" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+            <img src="${room.photo}" alt="${room.name}" style="width:54px; height:54px; border-radius:12px; object-fit:cover;" />
+            <div>
+              <h3 style="font-size:1.1rem;">${room.name}</h3>
+              <span style="font-size:0.78rem; color:#94a3b8;">${devs.length} dispositivos vinculados</span>
+            </div>
+          </div>
+          ${listHtml || '<p style="font-size:0.82rem; color:#94a3b8;">No hay dispositivos en este ambiente.</p>'}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAllDevicesGrid() {
+      const grid = document.getElementById('all-devices-grid');
+      grid.innerHTML = '';
+
+      state.devices.forEach(d => {
+        const item = document.createElement('div');
+        item.className = `dev-manage-card ${d.isOn ? 'on' : ''}`;
+        item.innerHTML = `
+          <div class="dev-manage-top">
+            <span class="badge-room">${escapeHtml(d.room)}</span>
+            <label class="ios-switch">
+              <input type="checkbox" ${d.isOn ? 'checked' : ''} onchange="toggleDevice('${d.id}')" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            ${getCategoryMiniIcon(d.category)}
+            <div>
+              <strong style="display:block; font-size:1rem;">${escapeHtml(d.name)}</strong>
+              <span style="font-size:0.75rem; color:#94a3b8;">ID Smart Life: ${d.tuyaId || 'Simulación Local'}</span>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-action btn-dark" style="padding:6px 12px; font-size:0.78rem;" onclick="openDeviceModal('${d.id}')">Configurar / Editar</button>
+          </div>
+        `;
+        grid.appendChild(item);
+      });
+    }
+
+    function renderSchedulesList() {
+      const list = document.getElementById('schedules-list');
+      list.innerHTML = '';
+
+      if (state.schedules.length === 0) {
+        list.innerHTML = '<div class="panel-card"><p style="color:#94a3b8; font-size:0.86rem;">No tienes programaciones horarias todavía.</p></div>';
+        return;
+      }
+
+      state.schedules.forEach(sch => {
+        const dev = state.devices.find(d => d.id === sch.deviceId);
+        const devName = dev ? `${dev.room} • ${dev.name}` : 'Dispositivo';
+        const row = document.createElement('div');
+        row.className = 'panel-card';
+        row.style.display = 'flex';
+        row.style.justifyContent = 'space-between';
+        row.style.alignItems = 'center';
+        row.innerHTML = `
+          <div>
+            <strong style="font-size:1.25rem; color:#38bdf8;">${sch.time} hs</strong>
+            <div style="font-size:0.86rem; color:#e2e8f0; margin-top:2px;">
+              ${sch.action === 'on' ? '🟢 Encender' : '🔴 Apagar'} — ${escapeHtml(devName)}
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button type="button" class="btn-action btn-danger" style="padding:6px 10px;" onclick="deleteSchedule('${sch.id}')">✕</button>
+            <label class="ios-switch">
+              <input type="checkbox" ${sch.enabled ? 'checked' : ''} onchange="toggleSchedule('${sch.id}')" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // MODALES: CONFIGURACIÓN (RUEDITA ⚙️), DISPOSITIVOS, ESCENAS Y CÁMARAS
+    // =========================================================================
+    function openSettingsModal() {
+      renderHeroGallery();
+      document.getElementById('tuya-demo-chk').checked = state.settings.demoMode;
+      document.getElementById('cfg-tuya-id').value = state.settings.tuyaId || '';
+      document.getElementById('cfg-tuya-secret').value = state.settings.tuyaSecret || '';
+      document.getElementById('cfg-tuya-region').value = state.settings.tuyaRegion || 'us';
+      document.getElementById('cfg-worker-url').value = state.settings.workerUrl || '';
+      document.getElementById('cfg-brand-title').value = state.settings.brandTitle;
+      document.getElementById('cfg-brand-sub').value = state.settings.brandSubtitle;
+      document.getElementById('cfg-clock-fmt').value = state.settings.clockFormat;
+      document.getElementById('settings-modal').classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.remove('open');
+    }
+
+    function switchModalTab(paneId) {
+      document.querySelectorAll('.m-tab').forEach(t => t.classList.toggle('active', t.dataset.pane === paneId));
+      document.querySelectorAll('.m-pane').forEach(p => p.classList.toggle('active', p.id === paneId));
+    }
+
+    function renderHeroGallery() {
+      const gal = document.getElementById('hero-gallery');
+      gal.innerHTML = '';
+      HERO_WALLPAPERS.forEach(wp => {
+        const div = document.createElement('div');
+        div.className = `bg-thumb ${state.settings.heroWallpaper === wp.url ? 'selected' : ''}`;
+        div.style.backgroundImage = `url('${wp.url}')`;
+        div.innerHTML = `<span>${wp.name}</span>`;
+        div.onclick = () => {
+          state.settings.heroWallpaper = wp.url;
+          applyHeroVisuals();
+          saveState();
+          renderHeroGallery();
+          showToast(`Fondo actualizado: ${wp.name}`);
+        };
+        gal.appendChild(div);
+      });
+    }
+
+    function uploadHeroWallpaper(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressAndApplyImage(file, (dataUrl) => {
+        state.settings.heroWallpaper = dataUrl;
+        applyHeroVisuals();
+        saveState();
+        renderHeroGallery();
+        showToast('Imagen principal personalizada aplicada');
+      });
+    }
+
+    function applyHeroUrl() {
+      const url = document.getElementById('hero-url-input').value.trim();
+      if (!url) return;
+      state.settings.heroWallpaper = url;
+      applyHeroVisuals();
+      saveState();
+      renderHeroGallery();
+      document.getElementById('hero-url-input').value = '';
+      showToast('Fondo desde URL aplicado');
+    }
+
+    function uploadRoomPhoto(e) {
+      const file = e.target.files[0];
+      const roomId = document.getElementById('room-photo-select').value;
+      if (!file) return;
+      compressAndApplyImage(file, (dataUrl) => {
+        const room = state.rooms.find(r => r.id === roomId);
+        if (room) {
+          room.photo = dataUrl;
+          saveState();
+          refreshAllViews();
+          showToast(`Foto de ${roomId} actualizada`);
+        }
+      });
+    }
+
+    function compressAndApplyImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const max = 1280;
+          let w = img.width, h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round((h * max) / w); w = max; }
+            else { w = Math.round((w * max) / h); h = max; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleTuyaDemo() {
+      state.settings.demoMode = document.getElementById('tuya-demo-chk').checked;
+      saveState();
+      showToast(state.settings.demoMode ? 'Modo Simulación Local activo' : 'Modo Nube Smart Life activo');
+    }
+
+    function saveTuyaConfig() {
+      state.settings.tuyaId = document.getElementById('cfg-tuya-id').value.trim();
+      state.settings.tuyaSecret = document.getElementById('cfg-tuya-secret').value.trim();
+      state.settings.tuyaRegion = document.getElementById('cfg-tuya-region').value;
+      state.settings.workerUrl = document.getElementById('cfg-worker-url').value.trim();
+      saveState();
+      showToast('Credenciales Smart Life / Tuya guardadas');
+    }
+
+    function saveGeneralConfig() {
+      const t = document.getElementById('cfg-brand-title').value.trim();
+      const s = document.getElementById('cfg-brand-sub').value.trim();
+      if (t) state.settings.brandTitle = t;
+      if (s) state.settings.brandSubtitle = s;
+      state.settings.clockFormat = document.getElementById('cfg-clock-fmt').value;
+      saveState();
+      applyHeroVisuals();
+      updateClockAndHero();
+      showToast('Preferencias generales guardadas');
+    }
+
+    // Modal Dispositivo
+    function openDeviceModal(devId = null) {
+      const modal = document.getElementById('device-modal');
+      const delBtn = document.getElementById('btn-del-device');
+      document.getElementById('edit-dev-id').value = '';
+      document.getElementById('dev-name-in').value = '';
+      document.getElementById('dev-tuyaid-in').value = '';
+
+      if (devId) {
+        const d = state.devices.find(x => x.id === devId);
+        if (d) {
+          document.getElementById('dev-modal-title').textContent = 'Editar Dispositivo';
+          document.getElementById('edit-dev-id').value = d.id;
+          document.getElementById('dev-name-in').value = d.name;
+          document.getElementById('dev-room-in').value = d.room;
+          document.getElementById('dev-cat-in').value = d.category;
+          document.getElementById('dev-tuyaid-in').value = d.tuyaId || '';
+          delBtn.style.display = 'inline-flex';
+        }
+      } else {
+        document.getElementById('dev-modal-title').textContent = 'Agregar Dispositivo Smart Life';
+        delBtn.style.display = 'none';
+      }
+      modal.classList.add('open');
+    }
+
+    function closeDeviceModal() {
+      document.getElementById('device-modal').classList.remove('open');
+    }
+
+    function saveDeviceForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-dev-id').value;
+      const name = document.getElementById('dev-name-in').value.trim();
+      const room = document.getElementById('dev-room-in').value;
+      const category = document.getElementById('dev-cat-in').value;
+      const tuyaId = document.getElementById('dev-tuyaid-in').value.trim();
+
+      if (!name) return;
+
+      if (editId) {
+        const d = state.devices.find(x => x.id === editId);
+        if (d) {
+          d.name = name;
+          d.room = room;
+          d.category = category;
+          d.tuyaId = tuyaId;
+        }
+        showToast('Dispositivo actualizado');
+      } else {
+        state.devices.push({
+          id: 'dev-' + Date.now(),
+          name,
+          room,
+          category,
+          isOn: false,
+          tuyaId
+        });
+        showToast(`"${name}" agregado a ${room}`);
+      }
+      saveState();
+      refreshAllViews();
+      closeDeviceModal();
+    }
+
+    function deleteCurrentDevice() {
+      const id = document.getElementById('edit-dev-id').value;
+      if (!id) return;
+      state.devices = state.devices.filter(d => d.id !== id);
+      saveState();
+      refreshAllViews();
+      closeDeviceModal();
+      showToast('Dispositivo eliminado');
+    }
+
+    // Modal Escenas
+    function openSceneModal() {
+      document.getElementById('scene-name-in').value = '';
+      document.getElementById('scene-modal').classList.add('open');
+    }
+    function closeSceneModal() {
+      document.getElementById('scene-modal').classList.remove('open');
+    }
+    function saveSceneForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('scene-name-in').value.trim();
+      const icon = document.getElementById('scene-icon-in').value;
+      const action = document.getElementById('scene-action-in').value;
+      if (!name) return;
+      state.scenes.push({ id: 'sc-' + Date.now(), name, icon, action });
+      saveState();
+      renderScenes();
+      closeSceneModal();
+      showToast(`Escena "${name}" creada`);
+    }
+
+    // Modal Cámaras
+    function openCamerasModal() {
+      document.getElementById('cameras-modal').classList.add('open');
+    }
+    function closeCamerasModal() {
+      document.getElementById('cameras-modal').classList.remove('open');
+    }
+
+    // Modal Programaciones
+    function openScheduleModal() {
+      const sel = document.getElementById('sched-dev-in');
+      sel.innerHTML = state.devices.map(d => `<option value="${d.id}">${d.room} - ${d.name}</option>`).join('');
+      document.getElementById('schedule-modal').classList.add('open');
+    }
+    function closeScheduleModal() {
+      document.getElementById('schedule-modal').classList.remove('open');
+    }
+    function saveScheduleForm(e) {
+      e.preventDefault();
+      const deviceId = document.getElementById('sched-dev-in').value;
+      const time = document.getElementById('sched-time-in').value;
+      const action = document.getElementById('sched-action-in').value;
+      state.schedules.push({ id: 'sch-' + Date.now(), deviceId, time, action, enabled: true });
+      saveState();
+      renderSchedulesList();
+      closeScheduleModal();
+      showToast('Programación horaria guardada');
+    }
+    function toggleSchedule(id) {
+      const s = state.schedules.find(x => x.id === id);
+      if (s) { s.enabled = !s.enabled; saveState(); }
+    }
+    function deleteSchedule(id) {
+      state.schedules = state.schedules.filter(x => x.id !== id);
+      saveState();
+      renderSchedulesList();
+      showToast('Programación eliminada');
+    }
+
+    // Respaldo y Fábrica
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'casa_inteligente_respaldo.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo descargado');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const data = JSON.parse(evt.target.result);
+          if (data && data.devices && data.rooms) {
+            state = data;
+            saveState();
+            init();
+            showToast('Configuración importada en este dispositivo');
+          }
+        } catch (err) {
+          showToast('Archivo JSON inválido');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      init();
+      closeSettingsModal();
+      showToast('Panel restaurado de fábrica');
+    }
+
+    // =========================================================================
+    // UTILIDADES Y ARRANQUE
+    // =========================================================================
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function refreshAllViews() {
+      renderRoomCards();
+      renderCentralSystems();
+      renderScenes();
+      renderAmbientesDetail();
+      renderAllDevicesGrid();
+      renderSchedulesList();
+    }
+
+    function init() {
+      applyHeroVisuals();
+      updateClockAndHero();
+      refreshAllViews();
+    }
+
+    init();
+    setInterval(updateClockAndHero, 1000);
+  </script>
+</body>
+</html>
